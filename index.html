@@ -1,160 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amer Karim — Vernier Caliper and Micrometer</title>
-<style>
-:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
-h1{font-size:22px;margin:0 0 6px}
-header p{color:var(--dim);margin:0;font-size:14px}
-main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h2{font-size:16px;margin:0 0 4px}
-.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
-input.wide{width:220px}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-.out{margin-top:12px;font-size:15px}
-.out table{border-collapse:collapse;width:100%}
-.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
-.out td:first-child{color:var(--dim);width:42%}
-.err{color:#ff8a8a}
-footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
-canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
-textarea{background:#0d1017;border:1px solid #2a2f3d;color:#e8eaf0;border-radius:8px;padding:8px 10px;font:15px/1.5 ui-monospace,Menlo,monospace;width:100%;max-width:340px}
-</style>
+<meta name="description" content="Read a vernier caliper and a micrometer screw gauge and apply the zero error correction, by Amer Karim.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header class="masthead">
   <h1>Vernier Caliper and Micrometer</h1>
-  <p>Read a vernier caliper and a micrometer screw gauge, apply the zero error correction, and see which vernier division lines up. Built by Amer Karim for Thanawiya practical work.</p>
+  <p class="lede">Read a vernier caliper and a micrometer screw gauge, apply the zero error correction, and see which vernier division lines up. Built by Amer Karim for Thanawiya practical work.</p>
 </header>
+
 <main>
-  <section class="card">
+  <section class="panel">
     <h2>1. Vernier caliper</h2>
-    <p class="hint">Main scale in mm, and the vernier division that lines up with a main scale mark.</p>
-    <div class="row">
-      <label>Main scale (mm)<input id="vm" type="number" value="12" step="any"></label>
-      <label>Vernier division that lines up<input id="vd" type="number" value="7" step="any"></label>
-      <label>Divisions on the vernier<select id="vdiv"><option value="10">10, least count 0.1 mm</option><option value="20">20, least count 0.05 mm</option><option value="50">50, least count 0.02 mm</option></select></label>
-      <label>Zero error (mm)<input id="vz" type="number" value="0" step="any"></label>
-      <button id="btnVern">Read it</button>
+    <p class="note">Main scale in mm, and the vernier division that lines up with a main scale mark.</p>
+    <div class="fields">
+      <label for="vm">Main scale (mm)
+        <input id="vm" type="number" value="12" step="any">
+      </label>
+      <label for="vd">Vernier division that lines up
+        <input id="vd" type="number" value="7" step="any">
+      </label>
+      <label for="vdiv">Divisions on the vernier
+        <select id="vdiv">
+          <option value="10" selected>10, least count 0.1 mm</option>
+          <option value="20">20, least count 0.05 mm</option>
+          <option value="50">50, least count 0.02 mm</option>
+        </select>
+      </label>
+      <label for="vz">Zero error (mm)
+        <input id="vz" type="number" value="0" step="any">
+      </label>
     </div>
-    <div class="out" id="outVern"></div>
-    <canvas id="plot" width="840" height="300"></canvas>
+    <button type="button" id="btnVern">Read it</button>
+    <dl class="result" id="outVern" hidden></dl>
   </section>
-  <section class="card">
+
+  <section class="panel">
     <h2>2. Micrometer screw gauge</h2>
-    <p class="hint">Sleeve reading in mm and the thimble division on the 50 division scale.</p>
-    <div class="row">
-      <label>Sleeve (mm)<input id="ms" type="number" value="4.5" step="any"></label>
-      <label>Thimble division<input id="mt" type="number" value="32" step="any"></label>
-      <label>Zero error (mm)<input id="mz" type="number" value="0" step="any"></label>
-      <button id="btnMicro">Read it</button>
+    <p class="note">Sleeve reading in mm and the thimble division on the 50 division scale.</p>
+    <div class="fields">
+      <label for="ms">Sleeve (mm)
+        <input id="ms" type="number" value="4.5" step="any">
+      </label>
+      <label for="mt">Thimble division
+        <input id="mt" type="number" value="32" step="any">
+      </label>
+      <label for="mz">Zero error (mm)
+        <input id="mz" type="number" value="0" step="any">
+      </label>
     </div>
-    <div class="out" id="outMicro"></div>
+    <button type="button" id="btnMicro">Read it</button>
+    <dl class="result" id="outMicro" hidden></dl>
   </section>
-  <section class="card">
+
+  <section class="panel">
     <h2>3. Zero error correction</h2>
-    <p class="hint">Close the jaws with nothing between them and type what the scale says.</p>
-    <div class="row">
-      <label>Reading at zero (mm)<input id="zr" type="number" value="0.05" step="any"></label>
-      <label>Divisions on the vernier<select id="zdiv"><option value="10">10</option><option value="20">20</option><option value="50">50</option></select></label>
-      <button id="btnZero">Work it out</button>
+    <p class="note">Close the jaws with nothing between them and type what the scale says.</p>
+    <div class="fields">
+      <label for="zr">Reading at zero (mm)
+        <input id="zr" type="number" value="0.05" step="any">
+      </label>
+      <label for="zdiv">Divisions on the vernier
+        <select id="zdiv">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50" selected>50</option>
+        </select>
+      </label>
     </div>
-    <div class="out" id="outZero"></div>
+    <button type="button" id="btnZero">Work it out</button>
+    <dl class="result" id="outZero" hidden></dl>
   </section>
 </main>
-<footer>Amer Karim · vernier caliper and micrometer · the vernier least count is 1/10, 1/20 or 1/50 mm, the micrometer least count is 0.01 mm. A positive zero error is subtracted, a negative one is added.</footer>
+
+<footer class="colophon">
+  <p>Amer Karim · vernier caliper and micrometer · the vernier least count is 1/10, 1/20 or 1/50 mm, the micrometer least count is 0.01 mm. A positive zero error is subtracted, a negative one is added.</p>
+</footer>
+
 <script src="lib.js"></script>
-<script>
-function $(id){ return document.getElementById(id); }
-function num(id){ var v = $(id).value; if (String(v).trim() === '') return NaN; return Number(v); }
-function fmt(v, dp){
-  if (v === null || v === undefined || !isFinite(v)) return '—';
-  var p = Math.pow(10, dp === undefined ? 4 : dp), r = Math.round(v * p) / p;
-  if (Object.is(r, -0)) r = 0;
-  return String(r);
-}
-function table(el, pairs){
-  var h = '<table>';
-  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
-  el.innerHTML = h + '</table>';
-}
-function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
-
-function drawVernier(mainMm, division, divisions){
-  var c = $('plot'); if (!c || !c.getContext) return;
-  var g = c.getContext('2d'), W = 840, H = 300;
-  g.clearRect(0, 0, W, H);
-  var start = Math.floor(mainMm) - 1, pxPerMm = 34, x0 = 60;
-  g.strokeStyle = '#9aa3b5'; g.lineWidth = 1;
-  g.fillStyle = '#9aa3b5'; g.font = '12px system-ui';
-  for (var m = start; m <= start + 8; m++) {
-    var x = x0 + (m - start) * pxPerMm;
-    g.beginPath(); g.moveTo(x, 80); g.lineTo(x, 120); g.stroke();
-    g.fillText(String(m), x - 4, 70);
-  }
-  g.strokeStyle = '#4da3ff'; g.lineWidth = 2;
-  g.beginPath(); g.moveTo(x0, 120); g.lineTo(x0 + 8 * pxPerMm, 120); g.stroke();
-  g.fillStyle = '#4ade80';
-  g.beginPath(); g.moveTo(x0 + (mainMm - start) * pxPerMm, 120); g.lineTo(x0 + (mainMm - start) * pxPerMm, 150); g.stroke();
-  var lc = 1 / divisions, tickPx = pxPerMm * 1;
-  g.strokeStyle = '#fbbf24';
-  for (var d = 0; d <= divisions; d++) {
-    var vx = x0 + (mainMm - start) * pxPerMm + d * lc * pxPerMm;
-    var tall = (d === division);
-    g.lineWidth = tall ? 3 : 1;
-    g.beginPath(); g.moveTo(vx, 150); g.lineTo(vx, tall ? 210 : 180); g.stroke();
-    if (d % 5 === 0) { g.fillStyle = '#9aa3b5'; g.fillText(String(d), vx - 4, 228); }
-  }
-  g.fillStyle = '#e8eaf0'; g.font = '14px system-ui';
-  g.fillText('main scale (mm)', x0, 50);
-  g.fillText('vernier scale: division ' + division + ' lines up', x0, 262);
-}
-$('btnVern').onclick = function(){
-  var r = VernierLib.vernier(num('vm'), num('vd'), Number($('vdiv').value), num('vz'));
-  if (!r.ok) { fail($('outVern'), r.reason); return; }
-  table($('outVern'), [
-    ['Least count, 1 / ' + r.divisions, fmt(r.leastCount, 4) + ' mm'],
-    ['Main scale reading', fmt(num('vm'), 3) + ' mm'],
-    ['Vernier part, ' + r.division + ' × ' + fmt(r.leastCount, 3), fmt(r.vernierPart, 4) + ' mm'],
-    ['Reading before correction', fmt(r.raw, 4) + ' mm'],
-    ['Zero error', fmt(r.zeroError, 4) + ' mm'],
-    ['Corrected reading', '<b>' + fmt(r.corrected, 4) + ' mm</b>']
-  ]);
-  drawVernier(num('vm'), num('vd'), Number($('vdiv').value));
-};
-$('btnMicro').onclick = function(){
-  var r = VernierLib.micrometer(num('ms'), num('mt'), num('mz'));
-  if (!r.ok) { fail($('outMicro'), r.reason); return; }
-  table($('outMicro'), [
-    ['Sleeve reading', fmt(num('ms'), 3) + ' mm'],
-    ['Thimble part, ' + r.thimble + ' × 0.01', fmt(r.thimblePart, 3) + ' mm'],
-    ['Reading before correction', fmt(r.raw, 4) + ' mm'],
-    ['Zero error', fmt(r.zeroError, 4) + ' mm'],
-    ['Corrected reading', '<b>' + fmt(r.corrected, 4) + ' mm</b>']
-  ]);
-};
-$('btnZero').onclick = function(){
-  var r = VernierLib.zeroErrorInfo(num('zr'), Number($('zdiv').value));
-  if (!r.ok) { fail($('outZero'), r.reason); return; }
-  table($('outZero'), [
-    ['Reading with the jaws closed', fmt(num('zr'), 4) + ' mm'],
-    ['What it is', r.type],
-    ['Correction to apply', fmt(r.correction, 4) + ' mm'],
-    ['Divisions out', String(r.divisionsOff) + ' on a ' + $('zdiv').value + ' division scale'],
-    ['Rule', 'positive zero error: subtract it from every reading. Negative: add it.']
-  ]);
-};
-$('btnVern').onclick(); $('btnMicro').onclick(); $('btnZero').onclick();
-
-</script>
+<script type="module" src="app.mjs"></script>
 </body>
 </html>
