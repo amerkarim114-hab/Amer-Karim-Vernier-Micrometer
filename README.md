@@ -41,6 +41,20 @@ is 12.7 mm, and a zero error of +0.1 gives 12.6 while −0.1 gives 12.8; sleeve 
 is 4.82 mm; 12.7 mm read backwards is main 12 with division 7; a zero reading of 0.05 mm on a 50
 division scale is three divisions off and its correction is −0.05 mm.
 
+## Rounding halves
+
+A division that lands exactly on a half is rounded away from zero, the same way in all four
+languages, so a 0.05 mm reading on a 50-division scale counts as 3 divisions off and not 2. Each
+implementation says which call it uses:
+
+- JavaScript: `Math.sign(x) * Math.floor(Math.abs(x) + 0.5)` in `lib.js`
+- Python: `math.copysign(math.floor(abs(x) + 0.5), x)` in `vernier.py`
+- C++: `std::round`, which is defined as half away from zero, in `vernier.cpp`
+- Java: `Math.copySign(Math.floor(Math.abs(x) + 0.5), x)` in `Vernier.java`, because `Math.rint`
+  rounds halves to even and would give 2 here
+
+`cases.json` keeps the fixture that exposed this (`zero 0.05 50`), so the rule stays tested.
+
 ## What it refuses instead of answering
 
 - A vernier scale that is not 10, 20 or 50 divisions.
