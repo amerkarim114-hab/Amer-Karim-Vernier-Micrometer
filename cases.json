@@ -1,0 +1,155 @@
+[
+  {
+    "name": "vernierDefault",
+    "input": "vernier 12 7 10 0",
+    "expected": [
+      0.1,
+      0.7000000000000001,
+      12.7,
+      12.7
+    ]
+  },
+  {
+    "name": "vernierTwenty",
+    "input": "vernier 12 7 20 0",
+    "expected": [
+      0.05,
+      0.35000000000000003,
+      12.35,
+      12.35
+    ]
+  },
+  {
+    "name": "vernierFifty",
+    "input": "vernier 25 43 50 0",
+    "expected": [
+      0.02,
+      0.86,
+      25.86,
+      25.86
+    ]
+  },
+  {
+    "name": "vernierPositiveZero",
+    "input": "vernier 12 7 10 0.1",
+    "expected": [
+      0.1,
+      0.7000000000000001,
+      12.7,
+      12.6
+    ]
+  },
+  {
+    "name": "vernierNegativeZero",
+    "input": "vernier 12 7 10 -0.1",
+    "expected": [
+      0.1,
+      0.7000000000000001,
+      12.7,
+      12.799999999999999
+    ]
+  },
+  {
+    "name": "microDefault",
+    "input": "micro 4.5 32 0",
+    "expected": [
+      0.32,
+      4.82,
+      4.82
+    ]
+  },
+  {
+    "name": "microZeroError",
+    "input": "micro 4.5 32 0.02",
+    "expected": [
+      0.32,
+      4.82,
+      4.800000000000001
+    ]
+  },
+  {
+    "name": "microFifty",
+    "input": "micro 2 50 0",
+    "expected": [
+      0.5,
+      2.5,
+      2.5
+    ]
+  },
+  {
+    "name": "fromValueTen",
+    "input": "fromvalue 12.7 10",
+    "expected": [
+      12.0,
+      7.0,
+      12.7
+    ]
+  },
+  {
+    "name": "fromValueTwenty",
+    "input": "fromvalue 12.35 20",
+    "expected": [
+      12.0,
+      7.0,
+      12.35
+    ]
+  },
+  {
+    "name": "fromValueRound",
+    "input": "fromvalue 13 10",
+    "expected": [
+      13.0,
+      0.0,
+      13.0
+    ]
+  },
+  {
+    "name": "zeroFifty",
+    "input": "zero 0.05 50",
+    "expected": [
+      -0.05,
+      3.0
+    ]
+  },
+  {
+    "name": "zeroNegative",
+    "input": "zero -0.1 10",
+    "expected": [
+      0.1,
+      -1.0
+    ]
+  },
+  {
+    "name": "zeroNone",
+    "input": "zero 0 10",
+    "expected": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "name": "badDivisions",
+    "input": "vernier 12 7 25 0",
+    "expected": "BAD_DIVISIONS"
+  },
+  {
+    "name": "divisionTooBig",
+    "input": "vernier 12 11 10 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "thimbleTooBig",
+    "input": "micro 4.5 51 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "badToken",
+    "input": "vernier 12 seven 10 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "unknownMode",
+    "input": "nope 1 2",
+    "expected": "UNKNOWN_MODE"
+  }
+]
